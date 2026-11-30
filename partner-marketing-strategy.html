@@ -121,15 +121,17 @@ html,body{overflow-x:clip}
 .eco{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
 .eco-g{border-top:1px solid var(--line);padding:14px 0 18px}
 .eco-g h3{margin:0 0 10px;color:var(--muted)}
-.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px}
-.logos li{min-height:40px;display:flex;align-items:center;justify-content:flex-start;min-width:0;font-size:14px;font-weight:600;line-height:1.2}
+.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;row-gap:12px}
+.logos li{flex:0 0 33.333%;min-height:40px;min-width:0;padding:0 8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:600;line-height:1.2}
+.logos--5 li{flex-basis:20%}
 .logos img{display:block;max-width:100%;height:auto;mix-blend-mode:multiply}
 .eco-note{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .bridge{margin:-12px 0 24px;color:var(--body)}
 #case-studies{padding-top:64px;scroll-margin-top:24px}
+@media (min-width:901px) and (max-width:1100px){.logos--5 li{flex-basis:33.333%}}
 @media (max-width:900px){.pm-open h2,.pm-copy{grid-column:1 / -1}.eco{grid-template-columns:minmax(0,1fr)}
 .motions{grid-template-columns:minmax(0,1fr)}.motions li{margin:0 0 0 5px;border-top:0;border-left:1.5px solid var(--ink);padding:0 0 22px 24px}.motions li:last-child{padding-bottom:0}.motions li::before{top:8px;left:-6.25px}.motions .k{font-size:28px;margin-bottom:6px}}
-@media (max-width:640px){.pm-open{margin-top:28px;gap:14px}.pm-copy .lede{font-size:17px}.pm-sec{padding-top:40px}.eco-g{padding:12px 0 14px}.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}#case-studies{padding-top:48px;scroll-margin-top:96px}}
+@media (max-width:640px){.pm-open{margin-top:28px;gap:14px}.pm-copy .lede{font-size:17px}.pm-sec{padding-top:40px}.eco-g{padding:12px 0 14px}.logos{row-gap:10px}.logos li{padding:0 6px}.logos--5 li{flex-basis:33.333%}#case-studies{padding-top:48px;scroll-margin-top:96px}}
 </style>
 </head>
 <body>
@@ -204,7 +206,7 @@ html,body{overflow-x:clip}
 </div>
 <div class="eco-g">
 <h3 class="mono" id="eco-dist">Distributors</h3>
-<ul class="logos" aria-labelledby="eco-dist">
+<ul class="logos logos--5" aria-labelledby="eco-dist">
 <li><img src="/assets/logos/ingram-micro.png" alt="Ingram Micro" width="97" height="20" loading="lazy" decoding="async"></li>
 <li>TD SYNNEX</li>
 <li><img src="/assets/logos/scansource.png" alt="ScanSource" width="101" height="21" loading="lazy" decoding="async"></li>
@@ -232,7 +234,7 @@ html,body{overflow-x:clip}
 <h3 class="mono" id="eco-gsi">Global Systems Integrators (GSIs)</h3>
 <ul class="logos" aria-labelledby="eco-gsi">
 <li><img src="/assets/logos/capgemini.png" alt="Capgemini" width="109" height="25" loading="lazy" decoding="async"></li>
-<li>Tata Consultancy Services (TCS)</li>
+<li><img src="/assets/logos/tcs.png" alt="Tata Consultancy Services (TCS)" width="112" height="32" loading="lazy" decoding="async"></li>
 <li><img src="/assets/logos/cognizant.png" alt="Cognizant" width="113" height="20" loading="lazy" decoding="async"></li>
 </ul>
 </div>
@@ -241,7 +243,7 @@ html,body{overflow-x:clip}
 <ul class="logos" aria-labelledby="eco-tech">
 <li><img src="/assets/logos/apple.png" alt="Apple" width="26" height="32" loading="lazy" decoding="async"></li>
 <li><img src="/assets/logos/netapp.png" alt="NetApp" width="106" height="20" loading="lazy" decoding="async"></li>
-<li>VMware</li>
+<li><img src="/assets/logos/vmware.png" alt="VMware" width="115" height="18" loading="lazy" decoding="async"></li>
 </ul>
 </div>
 </div>
