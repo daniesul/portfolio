@@ -121,16 +121,15 @@ html,body{overflow-x:clip}
 .eco{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
 .eco-g{border-top:1px solid var(--line);padding:14px 0 18px}
 .eco-g h3{margin:0 0 10px;color:var(--muted)}
-.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 18px}
+.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px}
 .logos li{min-height:40px;display:flex;align-items:center;justify-content:flex-start;min-width:0;font-size:14px;font-weight:600;line-height:1.2}
-.logos img{display:block;max-width:100%;height:auto}
+.logos img{display:block;max-width:100%;height:auto;mix-blend-mode:multiply}
 .eco-note{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .bridge{margin:-12px 0 24px;color:var(--body)}
 #case-studies{padding-top:64px;scroll-margin-top:24px}
-@media (max-width:1100px){.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.pm-open h2,.pm-copy{grid-column:1 / -1}.eco{grid-template-columns:minmax(0,1fr)}
 .motions{grid-template-columns:minmax(0,1fr)}.motions li{margin:0 0 0 5px;border-top:0;border-left:1.5px solid var(--ink);padding:0 0 22px 24px}.motions li:last-child{padding-bottom:0}.motions li::before{top:8px;left:-6.25px}.motions .k{font-size:28px;margin-bottom:6px}}
-@media (max-width:640px){.pm-open{margin-top:28px;gap:14px}.pm-copy .lede{font-size:17px}.pm-sec{padding-top:40px}.eco-g{padding:12px 0 14px}.logos{gap:8px 14px}#case-studies{padding-top:48px;scroll-margin-top:96px}}
+@media (max-width:640px){.pm-open{margin-top:28px;gap:14px}.pm-copy .lede{font-size:17px}.pm-sec{padding-top:40px}.eco-g{padding:12px 0 14px}.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}#case-studies{padding-top:48px;scroll-margin-top:96px}}
 </style>
 </head>
 <body>
@@ -198,25 +197,25 @@ html,body{overflow-x:clip}
 <div class="eco-g">
 <h3 class="mono" id="eco-cloud">Cloud Providers &amp; Hyperscalers</h3>
 <ul class="logos" aria-labelledby="eco-cloud">
-<li>AWS</li>
-<li>Microsoft Azure</li>
-<li>Google Cloud</li>
+<li><img src="/assets/logos/aws.png" alt="AWS" width="54" height="34" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/microsoft-azure.png" alt="Microsoft Azure" width="120" height="19" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/google-cloud.png" alt="Google Cloud" width="118" height="19" loading="lazy" decoding="async"></li>
 </ul>
 </div>
 <div class="eco-g">
 <h3 class="mono" id="eco-dist">Distributors</h3>
 <ul class="logos" aria-labelledby="eco-dist">
-<li>Ingram Micro</li>
+<li><img src="/assets/logos/ingram-micro.png" alt="Ingram Micro" width="97" height="20" loading="lazy" decoding="async"></li>
 <li>TD SYNNEX</li>
-<li>ScanSource</li>
-<li>D&amp;H</li>
+<li><img src="/assets/logos/scansource.png" alt="ScanSource" width="101" height="21" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/dh.png" alt="D&amp;H" width="36" height="34" loading="lazy" decoding="async"></li>
 <li>Comstor</li>
 </ul>
 </div>
 <div class="eco-g">
 <h3 class="mono" id="eco-var">Value-Added Resellers (VARs)</h3>
 <ul class="logos" aria-labelledby="eco-var">
-<li>CDW</li>
+<li><img src="/assets/logos/cdw.png" alt="CDW" width="60" height="33" loading="lazy" decoding="async"></li>
 <li>Presidio</li>
 <li>ePlus</li>
 </ul>
@@ -224,24 +223,24 @@ html,body{overflow-x:clip}
 <div class="eco-g">
 <h3 class="mono" id="eco-msp">Managed Service Providers (MSPs)</h3>
 <ul class="logos" aria-labelledby="eco-msp">
-<li>eSentire</li>
-<li>Stratascale</li>
-<li>Binary Defense</li>
+<li><img src="/assets/logos/esentire.png" alt="eSentire" width="102" height="19" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/stratascale.png" alt="Stratascale" width="121" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/binary-defense.png" alt="Binary Defense" width="140" height="12" loading="lazy" decoding="async"></li>
 </ul>
 </div>
 <div class="eco-g">
 <h3 class="mono" id="eco-gsi">Global Systems Integrators (GSIs)</h3>
 <ul class="logos" aria-labelledby="eco-gsi">
-<li>Capgemini</li>
+<li><img src="/assets/logos/capgemini.png" alt="Capgemini" width="109" height="25" loading="lazy" decoding="async"></li>
 <li>Tata Consultancy Services (TCS)</li>
-<li>Cognizant</li>
+<li><img src="/assets/logos/cognizant.png" alt="Cognizant" width="113" height="20" loading="lazy" decoding="async"></li>
 </ul>
 </div>
 <div class="eco-g">
 <h3 class="mono" id="eco-tech">Technology Alliances</h3>
 <ul class="logos" aria-labelledby="eco-tech">
-<li>Apple</li>
-<li>NetApp</li>
+<li><img src="/assets/logos/apple.png" alt="Apple" width="26" height="32" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/netapp.png" alt="NetApp" width="106" height="20" loading="lazy" decoding="async"></li>
 <li>VMware</li>
 </ul>
 </div>
