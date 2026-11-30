@@ -20,12 +20,12 @@
   })(window, document, "clarity", "script", "zcnxaf3eut");
 </script>
 <title>Partner Marketing Strategy</title>
-<meta name="description" content="Partner marketing frameworks, programs, and go-to-market strategies by Daniel Sullivan.">
+<meta name="description" content="How Daniel Sullivan approaches partner marketing: building partner capabilities, partner-generated demand and joint go-to-market. Includes case studies.">
 <link rel="canonical" href="https://danielsullivanportfolio.com/partner-marketing-strategy">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Daniel Sullivan">
 <meta property="og:title" content="Partner Marketing Strategy">
-<meta property="og:description" content="Partner marketing frameworks, programs, and go-to-market strategies by Daniel Sullivan.">
+<meta property="og:description" content="How Daniel Sullivan approaches partner marketing: building partner capabilities, partner-generated demand and joint go-to-market. Includes case studies.">
 <meta property="og:url" content="https://danielsullivanportfolio.com/partner-marketing-strategy">
 <meta property="og:image" content="https://danielsullivanportfolio.com/assets/daniel-sullivan-portrait.jpg">
 <meta property="og:image:width" content="1600">
@@ -102,6 +102,36 @@ html,body{overflow-x:clip}
 .kpi-row li{border-top:1.5px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:4px}
 .kpi-row strong{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(34px,3.4vw,48px);letter-spacing:-.04em;line-height:1}
 .kpi-row span{font-size:14.5px;font-weight:500;color:var(--body)}
+
+/* Opening, To / Through / With, ecosystem experience */
+.pm-open{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 32px;margin-top:44px;align-items:start}
+.pm-open h2{grid-column:1 / span 5}.pm-copy{grid-column:7 / -1}.pm-copy p{margin:0 0 14px}
+.pm-copy .pm-first{color:var(--ink);font-weight:500}
+.pm-copy .pm-jump{margin:0}.pm-jump a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:500}
+.pm-sec{padding-top:56px}
+.pm-head{border-top:1.5px solid var(--ink);padding-top:16px;margin-bottom:24px}
+.pm-h{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(23px,2.1vw,29px);letter-spacing:-.02em;line-height:1.15;margin:0}
+.motions{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.motions li{position:relative;margin-top:6px;padding:28px 32px 0 0;border-top:1.5px solid var(--ink)}
+.motions li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.motions h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.motions .k{display:block;font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(30px,3vw,40px);letter-spacing:-.03em;line-height:1;margin-bottom:10px}
+.motions p{margin:0;font-size:15.5px;color:var(--body)}
+.eco-intro{margin:8px 0 0;color:var(--muted);font-size:16px}
+.eco{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.eco-g{border-top:1px solid var(--line);padding:14px 0 18px}
+.eco-g h3{margin:0 0 10px;color:var(--muted)}
+.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;row-gap:12px}
+.logos li{flex:0 0 33.333%;min-height:40px;min-width:0;padding:0 8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:600;line-height:1.2}
+.logos--4 li{flex-basis:25%}
+.logos img{display:block;max-width:100%;height:auto;mix-blend-mode:multiply}
+.eco-note{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.bridge{margin:-12px 0 24px;color:var(--body)}
+#case-studies{padding-top:64px;scroll-margin-top:24px}
+@media (min-width:901px) and (max-width:1100px){.logos--4 li{flex-basis:50%}}
+@media (max-width:900px){.pm-open h2,.pm-copy{grid-column:1 / -1}.eco{grid-template-columns:minmax(0,1fr)}
+.motions{grid-template-columns:minmax(0,1fr)}.motions li{margin:0 0 0 5px;border-top:0;border-left:1.5px solid var(--ink);padding:0 0 22px 24px}.motions li:last-child{padding-bottom:0}.motions li::before{top:8px;left:-6.25px}.motions .k{font-size:28px;margin-bottom:6px}}
+@media (max-width:640px){.pm-open{margin-top:28px;gap:14px}.pm-copy .lede{font-size:17px}.pm-sec{padding-top:40px}.eco-g{padding:12px 0 14px}.logos{row-gap:10px}.logos li{padding:0 6px}.logos--4 li{flex-basis:50%}#case-studies{padding-top:48px;scroll-margin-top:96px}}
 </style>
 </head>
 <body>
@@ -135,14 +165,93 @@ html,body{overflow-x:clip}
 </ul>
 </nav>
 <h1 class="display ps-title" id="page-title"><span style="display:block">Partner Marketing</span> <span style="display:block">Strategy</span></h1>
-<div class="ps-grid">
-<p class="sub">Building scalable partner ecosystems through data-driven strategy, differentiated engagement, and smarter resource allocation.</p>
-<p class="lede">Selected examples of how I’ve developed partner marketing frameworks, programs, and go-to-market strategies to strengthen partner engagement, optimize marketing resources, and drive business growth.</p>
+<div class="pm-open">
+<h2 class="sec-h">Building Growth Across the Partner Ecosystem</h2>
+<div class="pm-copy">
+<p class="lede pm-first">Effective partner marketing starts with understanding the partner’s business—its capabilities, customers, strategic priorities, and untapped growth potential.</p>
+<p class="lede">I use that intelligence to develop partner-led growth strategies that align sales, alliances, and marketing around shared opportunities. Through partner development, demand generation, and joint go-to-market execution, I help organizations turn strategic partnerships into meaningful revenue growth.</p>
+<p class="pm-jump"><a href="#case-studies">View case studies <span aria-hidden="true">↓</span></a></p>
+</div>
 </div>
 </section>
 
-<section class="wrap sec" aria-labelledby="cs-h">
+<section class="wrap pm-sec" aria-labelledby="ttw-h">
+<div class="pm-head"><h2 class="pm-h" id="ttw-h">My Approach: To, Through &amp; With</h2></div>
+<ul class="motions">
+<li>
+<h3><span class="k">To</span> Build Partner Capabilities</h3>
+<p>Recruit, enable, and develop partners with the skills, solutions, and commitment to grow their business.</p>
+</li>
+<li>
+<h3><span class="k">Through</span> Accelerate Partner-Generated Demand</h3>
+<p>Equip partners to identify opportunities, engage customers, and generate new-logo pipeline and revenue.</p>
+</li>
+<li>
+<h3><span class="k">With</span> Expand Market Reach Together</h3>
+<p>Align complementary strengths across partners, sales, and marketing to develop joint solutions, campaigns, and go-to-market strategies.</p>
+</li>
+</ul>
+</section>
+
+<section class="wrap pm-sec" aria-labelledby="eco-h">
+<div class="pm-head"><h2 class="pm-h" id="eco-h">Experience Across the Partner Ecosystem</h2><p class="eco-intro">A selection of partner organizations I’ve worked with across different business models, technology ecosystems, and routes to market.</p></div>
+<div class="eco">
+<div class="eco-g">
+<h3 class="mono" id="eco-cloud">Cloud Providers &amp; Hyperscalers</h3>
+<ul class="logos" aria-labelledby="eco-cloud">
+<li><img src="/assets/logos/aws.png" alt="AWS" width="54" height="34" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/microsoft-azure.png" alt="Microsoft Azure" width="120" height="19" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/google-cloud.png" alt="Google Cloud" width="118" height="19" loading="lazy" decoding="async"></li>
+</ul>
+</div>
+<div class="eco-g">
+<h3 class="mono" id="eco-dist">Distributors</h3>
+<ul class="logos logos--4" aria-labelledby="eco-dist">
+<li><img src="/assets/logos/ingram-micro.png" alt="Ingram Micro" width="97" height="20" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/tech-data.jpg" alt="Tech Data, a TD SYNNEX company" width="119" height="32" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/scansource.png" alt="ScanSource" width="101" height="21" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/dh.png" alt="D&amp;H" width="36" height="34" loading="lazy" decoding="async"></li>
+</ul>
+</div>
+<div class="eco-g">
+<h3 class="mono" id="eco-var">Value-Added Resellers (VARs)</h3>
+<ul class="logos" aria-labelledby="eco-var">
+<li><img src="/assets/logos/cdw.png" alt="CDW" width="60" height="33" loading="lazy" decoding="async"></li>
+<li>Presidio</li>
+<li><img src="/assets/logos/eplus.png" alt="ePlus" width="50" height="32" loading="lazy" decoding="async"></li>
+</ul>
+</div>
+<div class="eco-g">
+<h3 class="mono" id="eco-msp">Managed Service Providers (MSPs)</h3>
+<ul class="logos" aria-labelledby="eco-msp">
+<li><img src="/assets/logos/esentire.png" alt="eSentire" width="102" height="19" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/stratascale.png" alt="Stratascale" width="121" height="28" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/binary-defense.png" alt="Binary Defense" width="140" height="12" loading="lazy" decoding="async"></li>
+</ul>
+</div>
+<div class="eco-g">
+<h3 class="mono" id="eco-gsi">Global Systems Integrators (GSIs)</h3>
+<ul class="logos" aria-labelledby="eco-gsi">
+<li><img src="/assets/logos/capgemini.png" alt="Capgemini" width="109" height="25" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/tcs.png" alt="Tata Consultancy Services (TCS)" width="112" height="32" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/cognizant.png" alt="Cognizant" width="113" height="20" loading="lazy" decoding="async"></li>
+</ul>
+</div>
+<div class="eco-g">
+<h3 class="mono" id="eco-tech">Technology Alliances</h3>
+<ul class="logos" aria-labelledby="eco-tech">
+<li><img src="/assets/logos/apple.png" alt="Apple" width="26" height="32" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/netapp.png" alt="NetApp" width="106" height="20" loading="lazy" decoding="async"></li>
+<li><img src="/assets/logos/vmware.png" alt="VMware" width="115" height="18" loading="lazy" decoding="async"></li>
+</ul>
+</div>
+</div>
+<p class="eco-note">Logos are trademarks of their respective owners. Inclusion does not imply endorsement.</p>
+</section>
+
+<section class="wrap sec" id="case-studies" aria-labelledby="cs-h">
 <div class="sec-head"><h2 class="sec-h" id="cs-h">Case studies</h2><span class="mono muted">2 case studies</span></div>
+<p class="bridge">The approach in practice: how I’ve rethought partner coverage and built a new partner-led motion.</p>
 <div class="cases">
 
 <article class="card" aria-labelledby="t-cisco-maturity">
