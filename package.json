@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/short-links.test.js"
+    "test": "node --test tests/short-links.test.js tests/outreach.test.js tests/engagement.test.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.6.1"
