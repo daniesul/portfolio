@@ -1,5 +1,11 @@
-// Branded short links: /r/{company}/{medium}[/{page}]
+// Branded short links: /r/{company}/{medium}[/{page}][/p{recipient}]
 // Redirects to an approved portfolio page with UTM tags added.
+//   /r/spacex/l           company-level, homepage
+//   /r/spacex/l/p1        recipient 1, homepage
+//   /r/spacex/l/pf        company-level, planning framework
+//   /r/spacex/l/pf/p2     recipient 2, planning framework  (adds utm_content=2)
+// The recipient is only a number, unique within a company. The private table that maps
+// it to a person's name lives in Daniel's Google Sheet and never appears here or on the site.
 //
 // EVERYTHING you normally edit is in the two tables below (MEDIUMS and PAGES).
 // Visitors never supply a destination: they can only pick a code from these
@@ -73,25 +79,42 @@ const COMPANY_RE = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
 
 const has = (table, key) => Object.prototype.hasOwnProperty.call(table, key);
 
-// pathAfterR: the part of the URL after "/r/", e.g. "spacex/l" or "spacex/l/pf".
+// Recipient code: "p" + a positive integer without leading zeros (up to 9 digits).
+// Page codes must never look like this, or they would be read as a recipient (a test checks).
+export const RECIPIENT_RE = /^p([1-9][0-9]{0,8})$/;
+
+// pathAfterR: the part of the URL after "/r/", e.g. "spacex/l", "spacex/l/pf" or "spacex/l/pf/p2".
 // Returns the redirect URL, or null when anything is invalid (the caller sends a 404).
 export function resolveShortLink(pathAfterR) {
   if (typeof pathAfterR !== 'string') return null;
   const parts = pathAfterR.split('/');
-  if (parts.length === 3 && parts[2] === '') parts.pop(); // tolerate one trailing slash
-  if (parts.length < 2 || parts.length > 3) return null;
+  if (parts.length > 2 && parts[parts.length - 1] === '') parts.pop(); // tolerate one trailing slash
+  if (parts.length < 2 || parts.length > 4) return null;
 
   const company = parts[0].toLowerCase();
   const medium = parts[1].toLowerCase();
-  const page = parts.length === 3 ? parts[2].toLowerCase() : '';
+  const rest = parts.slice(2).map((t) => t.toLowerCase());
 
   if (!COMPANY_RE.test(company)) return null;
   if (!has(MEDIUMS, medium)) return null;
-  let target;
-  if (page === '') target = '/';
-  else if (has(PAGES, page)) target = PAGES[page];
-  else return null;
 
+  // After the medium: an optional page code, then an optional recipient (always last).
+  let page = '';
+  let recipient = '';
+  for (let i = 0; i < rest.length; i++) {
+    const token = rest[i];
+    const m = RECIPIENT_RE.exec(token);
+    if (m) {
+      if (i !== rest.length - 1) return null; // recipient must be last
+      recipient = m[1];
+    } else if (i === 0 && has(PAGES, token)) {
+      page = token;
+    } else {
+      return null;
+    }
+  }
+
+  const target = page === '' ? '/' : PAGES[page];
   const url = new URL(target.startsWith('/') ? SITE + target : target);
   if (!ALLOWED_HOSTS.has(url.hostname) || url.protocol !== 'https:') return null; // defence in depth
 
@@ -99,5 +122,6 @@ export function resolveShortLink(pathAfterR) {
   url.searchParams.set('utm_source', company);
   url.searchParams.set('utm_medium', MEDIUMS[medium]);
   url.searchParams.set('utm_campaign', CAMPAIGN);
+  if (recipient) url.searchParams.set('utm_content', recipient); // omitted when there is no recipient
   return url.toString();
 }
