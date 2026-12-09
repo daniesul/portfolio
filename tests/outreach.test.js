@@ -2,7 +2,8 @@
 // To check a demo repo's copy of the same code, point OUTREACH_FILE at it, e.g.
 //   OUTREACH_FILE=../event-pipeline-estimator/public/outreach.js node --test tests/outreach.test.js
 // Runs the real outreach-alert code from assets/site.js in a sandbox with a fake browser
-// and checks which links trigger an alert message (nothing is sent anywhere).
+// and checks which links trigger an alert message. sendBeacon and fetch are stubs that just
+// record the message, so no request ever leaves the sandbox and no real email can be triggered.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -51,7 +52,7 @@ function visitor() {
     }
     return { track, get messages() { return sent.slice(before); } };
   }
-  return { load, sent, clock };
+  return { load, sent, clock, jar };
 }
 const first = (url) => visitor().load(url).messages;
 
@@ -160,4 +161,95 @@ test('preview deployments are marked as tests', () => {
   const m = visitor().load('https://x.vercel.app/?utm_source=a&utm_medium=email&utm_campaign=outreach', 'x.vercel.app').messages[0];
   assert.equal(m.test, true);
   assert.equal(first('https://danielsullivanportfolio.com/?utm_source=a&utm_medium=email&utm_campaign=outreach')[0].test, false);
+});
+
+// ---------- recipient IDs (utm_content on utm_campaign=outreach links) ----------
+const BASE = 'https://danielsullivanportfolio.com';
+const LEGACY_KEYS = ['campaign', 'content', 'detail', 'device', 'event', 'host', 'medium', 'path', 'source', 'test', 'visit_id', 'visit_number'];
+
+test('RECIPIENT: utm_content=2 is captured and added to the payload', () => {
+  const m = first(`${BASE}/global-planning-framework?utm_source=spacex&utm_medium=linkedin-message&utm_campaign=outreach&utm_content=2`);
+  assert.equal(m.length, 1);
+  assert.equal(m[0].recipient, '2');
+  assert.equal(m[0].campaign, 'spacex'); assert.equal(m[0].content, 'linkedin-message');
+  assert.equal(m[0].path, '/global-planning-framework');
+  assert.deepEqual(Object.keys(m[0]).sort(), [...LEGACY_KEYS, 'recipient'].sort()); // the only new field
+});
+
+test('RECIPIENT: company-level, job-search and medium=outreach payloads are unchanged (no recipient key at all)', () => {
+  const urls = [
+    `${BASE}/?utm_source=spacex&utm_medium=linkedin-message&utm_campaign=outreach`,
+    `${BASE}/?utm_campaign=job-search-2026&utm_source=talon-one&utm_medium=email`,
+    `${BASE}/?utm_medium=outreach&utm_campaign=aircall&utm_content=email&utm_source=linkedin`
+  ];
+  for (const u of urls) assert.deepEqual(Object.keys(first(u)[0]).sort(), LEGACY_KEYS, u);
+});
+
+test('RECIPIENT: utm_content only means recipient on utm_campaign=outreach links', () => {
+  const js = first(`${BASE}/?utm_campaign=job-search-2026&utm_source=acme&utm_medium=email&utm_content=5`)[0];
+  assert.equal('recipient' in js, false);
+  const lg = first(`${BASE}/?utm_medium=outreach&utm_campaign=aircall&utm_content=7&utm_source=linkedin`)[0];
+  assert.equal('recipient' in lg, false);
+  assert.equal(lg.content, '7'); // legacy: utm_content is the channel there, as before
+});
+
+test('RECIPIENT: invalid IDs are ignored (alert still fires at company level, nothing leaks)', () => {
+  const bad = ['0', '00', '01', '-1', '+1', '1.5', '1e3', 'abc', 'jane-doe', 'Jane%20Doe', '1%202', '1234567890', '%20', ''];
+  for (const b of bad) {
+    const m = first(`${BASE}/?utm_source=spacex&utm_medium=email&utm_campaign=outreach&utm_content=${b}`);
+    assert.equal(m.length, 1, b);
+    assert.equal('recipient' in m[0], false, b);
+    assert.equal(JSON.stringify(m[0]).toLowerCase().includes('jane'), false, b);
+  }
+  assert.equal(first(`${BASE}/?utm_source=spacex&utm_medium=email&utm_campaign=outreach&utm_content=999999999`)[0].recipient, '999999999');
+});
+
+test('RECIPIENT: carries across pages without UTM tags and into the demo subdomains', () => {
+  const v = visitor();
+  v.load(`${BASE}/?utm_source=spacex&utm_medium=email&utm_campaign=outreach&utm_content=2`);
+  const next = v.load(`${BASE}/ai-innovation`);
+  assert.equal(next.messages[0].recipient, '2');
+  assert.equal(next.messages[0].visit_number, 1);
+  const demo = v.load('https://planning-framework-demo.danielsullivanportfolio.com/', 'planning-framework-demo.danielsullivanportfolio.com');
+  assert.equal(demo.messages[0].recipient, '2');
+  assert.equal(demo.messages[0].test, false);
+});
+
+test('RECIPIENT: different recipients (or company-level) are counted separately, same recipient is not', () => {
+  const v = visitor();
+  const link = (n) => `${BASE}/?utm_source=spacex&utm_medium=email&utm_campaign=outreach` + (n ? `&utm_content=${n}` : '');
+  const a = v.load(link(1)).messages[0];
+  v.clock.now += 2 * 60 * 1000;
+  const a2 = v.load(link(1)).messages[0];               // same recipient, same visit: no new visit
+  assert.equal(a2.visit_id, a.visit_id); assert.equal(a2.visit_number, 1);
+  v.clock.now += 2 * 60 * 1000;
+  const b = v.load(link(2)).messages[0];                // other recipient: fresh record
+  assert.notEqual(b.visit_id, a.visit_id); assert.equal(b.visit_number, 1); assert.equal(b.recipient, '2');
+  v.clock.now += 2 * 60 * 1000;
+  const c = v.load(link(0)).messages[0];                // company-level link: no recipient
+  assert.notEqual(c.visit_id, b.visit_id); assert.equal('recipient' in c, false);
+  v.clock.now += 2 * 60 * 1000;
+  const d = v.load(link(0)).messages[0];                // same company-level link again: same visit
+  assert.equal(d.visit_id, c.visit_id);
+  v.clock.now += 45 * 60 * 1000;
+  assert.equal(v.load(link(0)).messages[0].visit_number, 2); // return after the gap, as before
+});
+
+test('RECIPIENT: a cookie saved before this change (no recipient field) keeps its visit on a company-level link', () => {
+  const v = visitor();
+  v.jar.ds_outreach = encodeURIComponent(JSON.stringify(
+    { campaign: 'talon-one', content: 'email', source: 'job-search-2026', visits: 3, last: v.clock.now - 60_000, visitId: 'old123' }));
+  const m = v.load(`${BASE}/?utm_campaign=job-search-2026&utm_source=talon-one&utm_medium=email`).messages[0];
+  assert.equal(m.visit_id, 'old123'); assert.equal(m.visit_number, 3);
+  assert.equal('recipient' in m, false);
+  const same = v.load(`${BASE}/?utm_source=talon-one&utm_medium=email&utm_campaign=outreach`).messages[0]; // new format, same company+channel
+  assert.equal(same.visit_id, 'old123');
+});
+
+test('RECIPIENT: a tampered cookie cannot inject text into the payload', () => {
+  const v = visitor();
+  v.jar.ds_outreach = encodeURIComponent(JSON.stringify(
+    { campaign: 'acme', content: 'email', source: 'outreach', recipient: 'Jane Doe', visits: 1, last: v.clock.now, visitId: 'x' }));
+  const m = v.load(`${BASE}/ai-innovation`).messages[0];
+  assert.equal('recipient' in m, false);
 });
