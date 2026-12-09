@@ -116,6 +116,16 @@ test('PAGE: the notice covers every tool, the cookies, the link number, GPC and 
   assert.ok(/I do not sell your information/.test(text));
 });
 
+test('PAGE: retention and limits are stated as they are configured, and the Sheet policy is not claimed as enforced', () => {
+  const text = page.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+  for (const needle of ['event data and user data are kept for 2 months', 'not restarted by a returning visit', 'strict masking mode', 'utm_content',
+    '30 days', 'up to 9 months', 'Heatmaps and click data are kept for 9 months', 'that is not in place yet', 'There is no automatic deletion today',
+    'does not delete what was already collected', 'stop only when that tab loads another page', 'clear cookies', 'Server logs'])
+    assert.ok(text.includes(needle), needle);
+  assert.ok(!/shortest periods/.test(text), 'old unverified retention claim removed');
+  assert.ok(!/12 months from the visit\.\s*A scheduled/.test(text), 'no claim that the purge runs');
+});
+
 test('PAGE: no banner, dialog or pop-up on any page', () => {
   assert.ok(!/<dialog|role="dialog"|aria-modal|cookie-banner|consent-banner/i.test(page));
 });

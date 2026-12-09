@@ -255,7 +255,7 @@ html,body{overflow-x:clip}
 <thead><tr><th scope="col">Service</th><th scope="col">What it records</th><th scope="col">Why</th></tr></thead>
 <tbody>
 <tr><th scope="row">Google Analytics 4</th><td>Page address, referrer, device and browser type, approximate location from the IP address, clicks on buttons and links (for example opening a case study or the email link). Uses Google cookies (<code>_ga</code>). Run by Google.</td><td>To understand which work gets read.</td></tr>
-<tr><th scope="row">Microsoft Clarity</th><td>Recordings of your visit: mouse movement, clicks, scrolling and page changes, plus device and browser information. Clarity is configured to mask text typed into form fields. Uses Microsoft cookies (<code>_clck</code>, <code>_clsk</code>). Run by Microsoft.</td><td>To see how pages are used and where people get stuck.</td></tr>
+<tr><th scope="row">Microsoft Clarity</th><td>Recordings of your visit: mouse movement, clicks, scrolling and page changes, plus device and browser information. Clarity is set to its strict masking mode, which hides text on the page and in form fields in recordings, and it masks the <code>utm_content</code> link parameter. Uses Microsoft cookies (<code>_clck</code>, <code>_clsk</code>). Run by Microsoft.</td><td>To see how pages are used and where people get stuck.</td></tr>
 <tr><th scope="row">Outreach link measurement</th><td>Only if you arrived through a link I sent you. The company and channel in the link, a random visit number, the page, device type (desktop, tablet or phone) and which buttons you use. Stored in my private Google Sheet, which can email me. Uses my own cookie <code>ds_outreach</code> for up to 90 days.</td><td>To know whether my message was read and which work interested you, so I can follow up sensibly.</td></tr>
 <tr><th scope="row">Engagement measurement</th><td>For the same visitors: seconds the page was in view, seconds you were interacting, a count of real clicks, taps and key presses, how far you scrolled, and whether the browser looks automated. It never records what you type, where you click or your browser's identity string.</td><td>To tell a person reading apart from an email security scanner that opens links automatically.</td></tr>
 </tbody></table>
@@ -273,8 +273,20 @@ html,body{overflow-x:clip}
 
 <h2>How long it is kept</h2>
 <ul>
-<li>Outreach records in my private Sheet: 12 months from the visit. A scheduled clean-up of older records is being put in place; until it runs, ask me and I will delete yours.</li>
-<li>Google Analytics and Clarity: they keep data under the retention settings of my accounts, which I limit to the shortest periods those services offer.</li>
+<li><strong>Outreach records in my private Google Sheet:</strong> I plan to keep them for 12 months from the visit, but that is not in place yet. There is no automatic deletion today, and no record has been deleted under this plan. Until a clean-up is built, records stay in the Sheet. You can ask me to delete yours at any time.</li>
+<li><strong>Google Analytics 4:</strong> event data and user data are kept for 2 months, and the clock is not restarted by a returning visit. Google's standard summary reports, which are totals rather than individual visits, are not covered by that setting and can be kept longer.</li>
+<li><strong>Microsoft Clarity:</strong> Microsoft's standard periods apply. Regular session recordings are kept for 30 days. Recordings I select or favorite are kept for up to 9 months. Heatmaps and click data are kept for 9 months.</li>
+<li><strong>Preference cookie <code>ds_privacy</code>:</strong> 12 months.</li>
+</ul>
+
+<h2>Limits of your choices</h2>
+<ul>
+<li>Choices apply from the next page you load. If you change them while other tabs are open, outreach and engagement measurement in those tabs stop right away, but Google Analytics and Clarity, once running in a tab, stop only when that tab loads another page.</li>
+<li>Turning a service off stops new data being sent. It does not delete what was already collected. Ask me to delete outreach records. For Google Analytics and Clarity data, I can only remove it within what those services allow.</li>
+<li>The choice is stored in a cookie. If you clear cookies or use another browser or device, tracking returns to the default (on) until you choose again, unless your browser sends Global Privacy Control or Do Not Track.</li>
+<li>Server logs kept by my web host record requests to this site, including the address you arrived on, whatever you choose here. A link I send may include a message number in that address, which my site removes from your browser before Google and Microsoft start, but cannot remove from that first request.</li>
+<li>Cookies that Google and Microsoft keep on their own domains can only be removed from your browser settings.</li>
+<li>Data I received before this page existed, including earlier Google Analytics and Clarity data, was collected under my previous setup. I cannot promise it was free of message numbers.</li>
 </ul>
 
 <h2>Your rights and contact</h2>

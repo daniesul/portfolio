@@ -23,22 +23,33 @@ Status: proposal on a draft pull request. Not merged, not deployed. Not legal ad
 
 If a visitor opts out in another tab, the outreach tracker and engagement measurement in already-open tabs stop at their next send. GA4 and Clarity, once running in an open tab, stop at the next page load. Cookies of services that are off are cleared (host-only and domain variants). Cookies set by Google's and Microsoft's own domains cannot be cleared by site script.
 
-## Proposed retention (not implemented)
+## Retention
 
-| Data | Proposed period | State |
+| Data | Period | State |
 |---|---|---|
-| Outreach rows in the private tracking Sheet (page views, actions, engagement messages, recipient number) | 12 months from the event | Proposal only. No purge exists and no existing record is deleted by this change. |
-| `ds_privacy` preference cookie | 12 months | Implemented |
-| GA4 event data | Shortest option in GA4 admin (2 months) | You must set this in the GA4 console |
-| Clarity | Per Clarity's own retention; confirm masking is on | You must verify in the Clarity console |
+| Outreach rows in the private tracking Sheet (page views, actions, engagement messages, recipient number) | 12 months from the event is the **proposal** | **Not enforced.** No purge exists, no record has been deleted, and the notice says so. A purge would be a separate, approved change (a time-based Apps Script trigger). |
+| GA4 event data and user data | 2 months, "Reset on new user activity" off | Configured by Daniel in GA4 admin (reported 2026-12-09, not independently verified). Standard aggregated reports are not covered by this setting. |
+| Microsoft Clarity | 30 days regular recordings; up to 9 months for selected or favorited recordings; 9 months heatmaps and click data | Microsoft's standard periods, as reported by Daniel. |
+| Clarity masking | Strict mode; query parameter `utm_content` masked | Configured by Daniel in Clarity (reported, not independently verified). Strict masking is defence in depth only: the recipient number is already removed from the URL before Clarity loads. |
+| `ds_privacy` cookie | 12 months | Implemented |
+| `ds_outreach` cookie | 90 days | Existing |
 
-A purge would be a separate, approved change (a time-based Apps Script trigger that removes rows older than 12 months), built and reviewed before anything is deleted.
+The `/privacy` notice states exactly these figures. If a vendor setting changes, update the notice and `tests/privacy-site.test.mjs` together.
+
+## Opt-out limits (as stated in the notice)
+
+- Already-open tabs: outreach and engagement stop at the next send; GA4 and Clarity stop at the next page load.
+- Opting out stops new collection and does not delete what was collected.
+- The choice is a cookie: clearing cookies or switching browser or device returns the default (on), unless GPC or DNT is sent.
+- Host server logs record the first request including any recipient number in the address.
+- Cookies on Google's and Microsoft's own domains can only be removed by the visitor.
+- Data collected before this change may contain recipient numbers.
 
 ## Remaining compliance risks of this model
 
 1. **Not an opt-in model.** Notice-and-opt-out is the common US approach for a low-traffic professional site, but it is not legal advice. Several US state laws and the CIPA wiretap theories used against session-replay tools (Clarity) are the main exposure. Have counsel read the `/privacy` text before publishing.
 2. **EU, UK and Swiss visitors** get tracking on by default, because you chose no geographic detection. Under GDPR and ePrivacy that is not valid consent. The risk is small at this traffic level but real if you send links to people in those regions.
-3. **Privacy notice is new.** There was none before. The wording on `/privacy` states retention figures you must make true (items above). Do not publish the page until the GA4 and Clarity settings match it.
+3. **Privacy notice is new.** There was none before. It now states the GA4 and Clarity settings you configured and says plainly that the Sheet purge is not enforced. If the Sheet purge is built later, update the notice at the same time. Counsel should still read it.
 4. **Historical data.** Past GA4 and Clarity data may already contain recipient numbers from earlier URLs. This change prevents new ones; it does not scrub old ones.
 5. **Recipient numbers are small and sequential,** so they are not anonymous inside your own Sheet. They are personal data tied to a named person there.
 6. **GPC and DNT visitors disappear** from outreach alerts. That is intended, and it means some real recruiter visits will not be seen.
