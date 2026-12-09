@@ -35,7 +35,8 @@ function visitor() {
       localStorage: { getItem: () => null, removeItem() {} },
       navigator: { sendBeacon: (_e, body) => { sent.push(JSON.parse(body)); return true; } },
       matchMedia: () => ({ matches: false }),
-      window: { matchMedia: () => ({ matches: false }) },
+      // the privacy gate (privacy-gate.js) is covered by tests/privacy-gate.test.mjs; here everything is allowed
+      window: { matchMedia: () => ({ matches: false }), dsPrivacy: { allows: () => true, current: () => true, takeRecipient: () => '' } },
       // (demos) the file reads these too
       screen: { width: 1440, height: 900 },
       fetch: () => Promise.resolve(),

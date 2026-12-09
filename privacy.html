@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/privacy-gate.js"></script>
+<title>Privacy &amp; Tracking Choices — Daniel Sullivan</title>
+<meta name="description" content="How this site and its demos measure visits, what is collected, how long it is kept, and how to turn tracking off.">
+<link rel="canonical" href="https://danielsullivanportfolio.com/privacy">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--ground:#F4F3EF;--paper:#FFFFFF;--ink:#111111;--body:#2B2B2B;--muted:#565656;--line:#D6D3CB;--dash:#7E7A72;--focus:#1F4FD8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:#111111}a:hover{color:#565656}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:8px;z-index:100;text-decoration:none}
+.skip:focus{top:12px;color:#fff}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.muted{color:var(--muted)}
+.site{position:sticky;top:0;z-index:30;background:rgba(244,243,239,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-in{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;min-height:68px;flex-wrap:wrap}
+.brand{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:28px;list-style:none;margin:0;padding:0}
+.nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px;font-weight:500;color:var(--ink);border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--ink);color:var(--ink)}
+.display{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.045em;line-height:.9;margin:0;text-transform:uppercase}
+.display .ln{display:block}
+.lede{font-size:clamp(18px,1.5vw,20px);line-height:1.6;color:var(--body);margin:0;max-width:56ch}
+.sec{padding-top:80px;scroll-margin-top:72px}
+.sec-head{border-top:1.5px solid var(--ink);padding-top:18px;margin-bottom:40px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:start}
+.sec-head .lbl{grid-column:1 / span 4;display:flex;flex-direction:column;gap:14px}
+.sec-head .copy{grid-column:6 / -1;display:flex;flex-direction:column;gap:16px}
+.sec-head .copy p{margin:0;color:var(--body);max-width:60ch}
+.sec-h{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(30px,3.2vw,46px);letter-spacing:-.025em;line-height:1;margin:0;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font:600 15px 'Inter',sans-serif;text-decoration:none;transition:background .2s ease,color .2s ease}
+.btn:hover{background:var(--paper);color:var(--ink)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:#fff}
+.arr{display:inline-block;transition:transform .25s ease}
+
+/* Hero */
+.hero{padding-top:48px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:stretch}
+.hero-l{grid-column:1 / span 6;display:flex;flex-direction:column;gap:22px;padding-bottom:8px}
+.ident{display:flex;flex-direction:column;gap:6px;border-top:1.5px solid var(--ink);padding-top:16px}
+.name{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(22px,2vw,28px);letter-spacing:.02em;margin:0;text-transform:uppercase}
+.hero-h{font-size:clamp(50px,6.2vw,92px)}
+.support{font-family:'Inter Tight',sans-serif;font-weight:500;font-size:clamp(19px,1.6vw,22px);line-height:1.3;letter-spacing:-.01em;margin:0;max-width:40ch;color:var(--ink);display:flex;gap:14px}
+.support::before{content:"";flex:none;width:28px;height:1.5px;background:var(--ink);margin-top:.7em}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.ctas a:hover .arr{transform:translateY(2px)}
+.portrait{grid-column:7 / -1;margin:0;position:relative;align-self:start}
+.role-id{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:clamp(15px,1.25vw,18px);letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--body)}
+.portrait img{display:block;width:100%;aspect-ratio:3 / 2;max-height:380px;object-fit:cover;object-position:50% 28%;border-radius:22px;background:#2A2A2A}
+.portrait figcaption{display:flex;justify-content:space-between;gap:12px}
+
+/* Approach */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.steps::before{content:"";position:absolute;left:15px;right:15px;top:15px;height:1.5px;background:var(--ink)}
+.steps li{position:relative;display:flex;flex-direction:column;gap:12px}
+.node{width:32px;height:32px;border-radius:50%;background:var(--ground);border:1.5px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;position:relative}
+.steps li:last-child .node{background:var(--ink);color:#fff}
+.steps h3{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;line-height:1;margin:8px 0 0;text-transform:uppercase}
+.steps p{margin:0;color:var(--body);font-size:15.5px;max-width:30ch}
+
+/* Leadership */
+.sec-head .copy p.lead-h{color:var(--ink)}
+.lead-h{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(24px,2.3vw,32px);line-height:1.05;letter-spacing:-.02em;margin:0;color:var(--ink);text-transform:uppercase}
+.sec-head .copy p.lead-tag{font-family:'Inter Tight',sans-serif;font-weight:500;font-size:clamp(18px,1.5vw,21px);line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin-top:-4px}
+.pillars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:32px}
+.pillars li.venn{border:0;padding:0;align-self:center;align-items:center}
+.venn svg{display:block;width:clamp(150px,14vw,190px);height:auto}
+.pillars li{border-top:1.5px solid var(--ink);padding:18px 0 4px;display:flex;flex-direction:column;gap:12px}
+.pillars h3{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;line-height:1;margin:4px 0 0;text-transform:uppercase}
+.pillars p{margin:0;color:var(--body);font-size:16px;max-width:46ch}
+.pillars .focus{max-width:none;margin-top:auto}
+.focus{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding-top:12px;margin-top:4px;border-top:1px solid var(--line);font-weight:500;font-size:15px;color:var(--ink)}
+.practice{margin-top:48px}
+.practice-h{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--ink);margin:0 0 14px}
+.stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.stages li{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.stages h4{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.2;margin:2px 0 0}
+.stages p{margin:0;color:var(--body);font-size:15px;max-width:36ch}
+.outcome{margin-top:36px;background:var(--ink);color:#fff;border-radius:22px;padding:36px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.outcome .mono{color:#CFCBC2}
+.outcome p{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(24px,2.8vw,40px);line-height:1.05;letter-spacing:-.03em;margin:0;text-transform:uppercase;max-width:28ch}
+
+/* Progressive disclosure (reusable; see README "Collapsible sections").
+   Without JS everything stays open. Content always stays in the HTML. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.disc-btn{display:none}
+.disc-panel{display:grid;grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1),opacity .4s ease .1s,margin .5s cubic-bezier(.2,.7,.2,1),visibility 0s linear 0s}
+.disc-inner{min-height:0;overflow:hidden}
+.js [data-disclosure] .sec-head{margin-bottom:0;cursor:pointer}
+.js [data-disclosure] .disc-body{margin-top:40px}
+.js [data-disclosure]:not(.is-open) .disc-panel{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .4s cubic-bezier(.4,0,.2,1),opacity .2s ease,margin .4s cubic-bezier(.4,0,.2,1),visibility 0s linear .4s}
+.js [data-disclosure]:not(.is-open) .disc-body{margin-top:0}
+.js .disc-btn{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.disc-txt{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--dash);transition:text-decoration-color .2s ease,text-underline-offset .2s ease}
+.disc-c,.is-open .disc-o{display:none}
+.is-open .disc-c{display:inline}
+@media (hover:hover){
+.js [data-disclosure] .sec-head:hover .lead-h{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.js [data-disclosure] .sec-head:hover .disc-txt{text-decoration-color:var(--ink);text-underline-offset:4px}
+}
+.disc-btn:focus-visible .disc-txt{text-decoration-color:var(--ink)}
+
+/* Work directory */
+.cats{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cat a{display:grid;grid-template-columns:72px minmax(0,1.15fr) minmax(0,1fr) 56px;gap:28px;align-items:center;padding:30px 18px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);border-radius:0;transition:background .3s ease,padding .3s ease}
+.cat a:hover{background:var(--paper);color:var(--ink)}
+.cat-n{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;color:var(--muted)}
+.cat-t{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(26px,2.7vw,40px);letter-spacing:-.03em;line-height:1;text-transform:uppercase}
+.cat-b{display:flex;flex-direction:column;gap:10px}
+.cat-d{color:var(--body);font-size:15.5px;line-height:1.5}
+.cat-f{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px;font-weight:500}
+.cat-go{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;transition:background .25s ease,color .25s ease}
+.cat-go svg{transition:transform .25s ease}
+.cat a:hover .cat-go{background:var(--ink);color:#fff}
+.cat a:hover .cat-go svg{transform:translateX(3px)}
+
+/* Contact */
+.contact{background:var(--ink);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:end}
+.contact .l{grid-column:1 / span 7;display:flex;flex-direction:column;gap:20px}
+.contact .mono{color:#CFCBC2}
+.contact h2{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(48px,6.4vw,96px);line-height:.9;letter-spacing:-.045em;margin:0;text-transform:uppercase}
+.contact p{margin:0;color:#E6E3DC;font-size:clamp(17px,1.4vw,19px);max-width:44ch}
+.links{grid-column:8 / -1;list-style:none;margin:0;padding:0}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;border-top:1px solid #3A3A3A;color:#fff;text-decoration:none}
+.links li:last-child a{border-bottom:1px solid #3A3A3A}
+.links a:hover{color:#fff}
+.links a:hover .arr{transform:translate(2px,-2px)}
+.link-k{display:flex;flex-direction:column;gap:2px}
+.link-k .mono{color:#CFCBC2}
+.link-v{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:clamp(17px,1.5vw,21px);letter-spacing:-.01em;word-break:break-word}
+
+/* Footer */
+.foot{margin-top:72px;border-top:1.5px solid var(--ink)}
+.foot-in{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-top:22px;padding-bottom:28px;font-size:14px}
+.foot-links{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+
+@media (max-width:1000px){
+.hero-l{grid-column:1 / span 7}
+.portrait{grid-column:8 / -1}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+.steps::before{display:none}
+.cat a{grid-template-columns:56px minmax(0,1fr) 52px}
+.cat-b{grid-column:2 / 3}
+.cat-go{grid-row:1;grid-column:3}
+}
+@media (max-width:900px){
+.wrap{padding:0 24px}
+.hero-l,.portrait,.sec-head .lbl,.sec-head .copy,.contact .l,.links{grid-column:1 / -1}
+.portrait{order:-1}
+.portrait img{aspect-ratio:16 / 9;max-height:280px;object-position:50% 25%}
+.sec-head{gap:16px}
+.contact{padding:36px}
+}
+@media (max-width:640px){
+.wrap{padding:0 16px}
+.hero{padding-top:28px;gap:24px}
+.sec{padding-top:80px}
+.nav{gap:20px}
+.steps{grid-template-columns:minmax(0,1fr)}
+.pillars{grid-template-columns:minmax(0,1fr);row-gap:28px}
+.venn svg{width:150px}
+.stages{grid-template-columns:minmax(0,1fr);gap:18px}
+.practice{margin-top:40px}
+.outcome{margin-top:28px}
+.outcome{padding:28px 20px;border-radius:18px}
+.cat a{grid-template-columns:minmax(0,1fr) 48px;gap:14px 16px;padding:24px 4px}
+.cat-n{grid-column:1 / -1}
+.cat-t{grid-column:1;grid-row:2}
+.cat-go{grid-column:2;grid-row:2;width:44px;height:44px}
+.cat-b{grid-column:1 / -1}
+.contact{padding:26px;border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none !important;transition:none !important}
+}
+
+html,body{overflow-x:clip}
+@media (max-width:640px){.nav{gap:4px 14px}.nav a{font-size:14px}}
+
+.pv{padding-top:56px;max-width:78ch}
+.pv h1{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(34px,4vw,56px);letter-spacing:-.03em;line-height:1;margin:0 0 18px;text-transform:uppercase}
+.pv h2{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;margin:44px 0 10px}
+.pv p,.pv li{color:var(--body);max-width:68ch}
+.pv ul{padding-left:1.2em}.pv li{margin:6px 0}
+.pv table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+.pv th,.pv td{border-top:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+.pv th{font-weight:600;color:var(--ink)}
+.pv fieldset{border:1.5px solid var(--ink);border-radius:12px;padding:20px 22px;margin:18px 0;background:var(--paper)}
+.pv legend{font-weight:600;padding:0 8px}
+.pv .opt{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.pv .opt:first-of-type{border-top:0}
+.pv .opt input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:#111111}
+.pv .opt label{font-weight:600;display:block;cursor:pointer}
+.pv .opt span{display:block;font-weight:400;color:var(--muted);font-size:15px}
+.pv .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.pv .acts .btn{cursor:pointer}
+.pv .note{border-left:3px solid var(--ink);padding:8px 14px;background:var(--paper);margin:14px 0}
+.pv [role=status]{min-height:1.5em;font-weight:600}
+</style>
+</head>
+<body>
+<div id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<div class="wrap site-in">
+<a class="brand" href="/" aria-label="Daniel Sullivan — home">Daniel Sullivan</a>
+<nav aria-label="Primary">
+<ul class="nav">
+<li><a href="/">Back to the portfolio</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap pv">
+<h1>Privacy &amp; Tracking Choices</h1>
+<p class="muted">Effective December 9, 2026. Applies to danielsullivanportfolio.com and its demo sites (the Field &amp; Partner Planning demo and the Event Pipeline Estimator).</p>
+<p>I am Daniel Sullivan, a marketing professional, and this is my portfolio. I measure how it is used so I can improve it and see whether the links I send to people were opened. Nothing is shown to you or asked of you while you browse. Tracking is on by default, and you can turn any of it off below. I do not sell your information or use it for advertising.</p>
+
+<h2 id="choices-h">Your choices</h2>
+<p id="signal" class="note" hidden></p>
+<form method="post" action="/api/privacy" id="choices" aria-labelledby="choices-h">
+<fieldset>
+<legend>Allow these services</legend>
+<div class="opt"><input type="checkbox" id="allow_ga" name="allow_ga" checked><div><label for="allow_ga">Google Analytics</label><span>Counts visits and page views and which buttons are used.</span></div></div>
+<div class="opt"><input type="checkbox" id="allow_clarity" name="allow_clarity" checked><div><label for="allow_clarity">Microsoft Clarity</label><span>Session recordings and heatmaps that show where visitors click and scroll.</span></div></div>
+<div class="opt"><input type="checkbox" id="allow_outreach" name="allow_outreach" checked><div><label for="allow_outreach">Outreach link measurement</label><span>If you arrived through a link I sent you: recognises your visit and records the pages you open and the buttons you use.</span></div></div>
+<div class="opt"><input type="checkbox" id="allow_engagement" name="allow_engagement" checked><div><label for="allow_engagement">Engagement measurement</label><span>Part of outreach link measurement: how long the page was in view, whether you interacted, how far you scrolled.</span></div></div>
+</fieldset>
+<div class="acts">
+<button class="btn" type="submit" name="action" value="save">Save my choices</button>
+<button class="btn btn--ghost" type="submit" name="action" value="optout">Turn off all tracking</button>
+<button class="btn btn--ghost" type="submit" name="action" value="allow">Allow all</button>
+</div>
+<p id="status" role="status" tabindex="-1"></p>
+<noscript><p class="note">Without JavaScript this page cannot show your current choices. The boxes above are all ticked; saving stores exactly the boxes you leave ticked.</p></noscript>
+</form>
+<p>Your choices are saved in a cookie that works across this site and its demos, and last 12 months. If your browser sends <strong>Global Privacy Control</strong> or <strong>Do Not Track</strong>, I treat it as turning everything off automatically; it overrides the boxes above until you stop sending the signal.</p>
+
+<h2>What is collected, and why</h2>
+<table>
+<thead><tr><th scope="col">Service</th><th scope="col">What it records</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><th scope="row">Google Analytics 4</th><td>Page address, referrer, device and browser type, approximate location from the IP address, clicks on buttons and links (for example opening a case study or the email link). Uses Google cookies (<code>_ga</code>). Run by Google.</td><td>To understand which work gets read.</td></tr>
+<tr><th scope="row">Microsoft Clarity</th><td>Recordings of your visit: mouse movement, clicks, scrolling and page changes, plus device and browser information. Clarity is set to its strict masking mode, which hides text on the page and in form fields in recordings, and it masks the <code>utm_content</code> link parameter. Uses Microsoft cookies (<code>_clck</code>, <code>_clsk</code>). Run by Microsoft.</td><td>To see how pages are used and where people get stuck.</td></tr>
+<tr><th scope="row">Outreach link measurement</th><td>Only if you arrived through a link I sent you. The company and channel in the link, a random visit number, the page, device type (desktop, tablet or phone) and which buttons you use. Stored in my private Google Sheet, which can email me. Uses my own cookie <code>ds_outreach</code> for up to 90 days.</td><td>To know whether my message was read and which work interested you, so I can follow up sensibly.</td></tr>
+<tr><th scope="row">Engagement measurement</th><td>For the same visitors: seconds the page was in view, seconds you were interacting, a count of real clicks, taps and key presses, how far you scrolled, and whether the browser looks automated. It never records what you type, where you click or your browser's identity string.</td><td>To tell a person reading apart from an email security scanner that opens links automatically.</td></tr>
+</tbody></table>
+
+<h2>Links I send, and names</h2>
+<p>Some links I send contain a number that identifies the message. The number is matched to a person only in my private spreadsheet, which is not published and not shared with Google Analytics or Clarity. Names never appear in links, in this site's code, or in anything sent to Google or Microsoft. Before Google Analytics or Clarity start, my site removes the number from the address in your browser, so they never receive it. The company and channel in the link are kept.</p>
+
+<h2>Cookies</h2>
+<ul>
+<li><code>ds_privacy</code>: your choices here. 12 months. Set only if you save choices.</li>
+<li><code>ds_outreach</code>: outreach link measurement. Up to 90 days. Set only if you arrive through one of my links.</li>
+<li><code>_ga</code> and related: Google Analytics. <code>_clck</code>, <code>_clsk</code>: Microsoft Clarity. Lifetimes are set by those companies.</li>
+</ul>
+<p>When you turn a service off, its cookies are deleted the next time you load a page on this site. Cookies that Google and Microsoft keep on their own domains can only be removed from your browser settings.</p>
+
+<h2>How long it is kept</h2>
+<ul>
+<li><strong>Outreach records in my private Google Sheet:</strong> I plan to keep them for 12 months from the visit, but that is not in place yet. There is no automatic deletion today, and no record has been deleted under this plan. Until a clean-up is built, records stay in the Sheet. You can ask me to delete yours at any time.</li>
+<li><strong>Google Analytics 4:</strong> event data and user data are kept for 2 months, and the clock is not restarted by a returning visit. Google's standard summary reports, which are totals rather than individual visits, are not covered by that setting and can be kept longer.</li>
+<li><strong>Microsoft Clarity:</strong> Microsoft's standard periods apply. Regular session recordings are kept for 30 days. Recordings I select or favorite are kept for up to 9 months. Heatmaps and click data are kept for 9 months.</li>
+<li><strong>Preference cookie <code>ds_privacy</code>:</strong> 12 months.</li>
+</ul>
+
+<h2>Limits of your choices</h2>
+<ul>
+<li>Choices apply from the next page you load. If you change them while other tabs are open, outreach and engagement measurement in those tabs stop right away, but Google Analytics and Clarity, once running in a tab, stop only when that tab loads another page.</li>
+<li>Turning a service off stops new data being sent. It does not delete what was already collected. Ask me to delete outreach records. For Google Analytics and Clarity data, I can only remove it within what those services allow.</li>
+<li>The choice is stored in a cookie. If you clear cookies or use another browser or device, tracking returns to the default (on) until you choose again, unless your browser sends Global Privacy Control or Do Not Track.</li>
+<li>Server logs kept by my web host record requests to this site, including the address you arrived on, whatever you choose here. A link I send may include a message number in that address, which my site removes from your browser before Google and Microsoft start, but cannot remove from that first request.</li>
+<li>Cookies that Google and Microsoft keep on their own domains can only be removed from your browser settings.</li>
+<li>Data I received before this page existed, including earlier Google Analytics and Clarity data, was collected under my previous setup. I cannot promise it was free of message numbers.</li>
+</ul>
+
+<h2>Your rights and contact</h2>
+<p>You can ask what I hold about you, ask me to delete it, or ask a question at <a href="mailto:contact@danielsullivanportfolio.com">contact@danielsullivanportfolio.com</a>. If you were sent a link, tell me which company it was for and roughly when you opened it. This site is not directed at children. I will post changes to this page and update the date above.</p>
+</div>
+</main>
+<footer class="foot wrap"><div class="foot-in"><span>© <span data-year>2026</span> Daniel Sullivan. All rights reserved.</span><a href="#top">Back to top ↑</a></div></footer>
+</div>
+<script>
+(function () {
+  var p = window.dsPrivacy;
+  var boxes = { ga: 'allow_ga', clarity: 'allow_clarity', outreach: 'allow_outreach', engagement: 'allow_engagement' };
+  if (p) {
+    Object.keys(boxes).forEach(function (k) {
+      document.getElementById(boxes[k]).checked = p.saved().indexOf(k) < 0;
+    });
+    var sig = p.signal();
+    if (sig) {
+      var n = document.getElementById('signal');
+      n.hidden = false;
+      n.textContent = 'Your browser is sending ' + (sig === 'gpc' ? 'Global Privacy Control' : 'Do Not Track') + ', so all tracking is off on this site. The boxes below show what you have saved, and apply when you stop sending the signal.';
+    }
+  }
+  var out = document.getElementById('allow_outreach'), eng = document.getElementById('allow_engagement');
+  function sync() { eng.disabled = !out.checked; if (!out.checked) eng.checked = false; }
+  out.addEventListener('change', sync); sync();
+  if (/[?&]saved=1/.test(location.search)) {
+    var s = document.getElementById('status');
+    s.textContent = 'Your choices have been saved. They apply from the next page you open.';
+    s.focus();
+  }
+})();
+</script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
