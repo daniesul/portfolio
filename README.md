@@ -48,6 +48,16 @@ The gallery on `/demand-revenue-marketing` is rendered from `data/case-studies.j
 
 New approaches go in the "Perspectives & Approaches" area (`#perspectives`), after the ABM section, using the same `.abm` heading and rule pattern.
 
+## Short links (`/r/{company}/{medium}/{page}/p{recipient}`)
+
+Branded outreach links that redirect (temporary 307) to an approved page with UTM tags, so Google Analytics sees ordinary UTM traffic. `/r/spacex/l` goes to `/?utm_source=spacex&utm_medium=linkedin-message&utm_campaign=outreach`; `/r/spacex/e/pf` goes to `/global-planning-framework` with `utm_medium=email`.
+
+- **Recipients (optional):** a final `p{N}` segment (positive integer, no leading zeros, up to 9 digits) adds `utm_content=N`, e.g. `/r/spacex/l/pf/p2` goes to `/global-planning-framework?utm_source=spacex&utm_medium=linkedin-message&utm_campaign=outreach&utm_content=2`, and `/r/spacex/l/p1` is recipient 1 on the homepage. The number is unique within a company and mapped to a person only in Daniel's private Google Sheet; names never appear in URLs, site code, GA or this repo. No `p{N}` means no `utm_content`. Page codes must never look like `p{N}` (a test checks).
+- **Where:** `vercel.json` rewrites `/r/*` to `api/r.js`; all codes live in `api/_lib/short-links.js` (`MEDIUMS` and `PAGES` tables). To add a page, add one line to `PAGES` (and a row to the Google Sheets UTM creator). New company names need nothing: any lowercase letters, digits and hyphens (max 40) work.
+- **Safety:** visitors only choose codes from the tables, never a URL; destinations must be on `ALLOWED_HOSTS` (the main site and the two demo subdomains). Anything invalid returns 404, non-GET/HEAD returns 405. Responses are `no-store` and `noindex` (no `robots.txt` change). The query string on a short link is ignored.
+- **Unrelated to the older `job-search-2026` links**, which are unchanged. Outreach alerts in `assets/site.js` do not recognise `utm_campaign=outreach` (see the Outreach alerts note above).
+- **Tests:** `npm test` (built-in Node test runner, no dependencies). It also checks that every `PAGES` destination exists in the repo and that every page in `sitemap.xml` has a code.
+
 ## Design system
 
 Every page uses the same tokens, defined at the top of its `<style>` block:
